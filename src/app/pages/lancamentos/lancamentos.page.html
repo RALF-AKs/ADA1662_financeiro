@@ -1,0 +1,92 @@
+<header class="page-heading">
+  <h1>Lançamentos</h1>
+  <p>Cadastre movimentações e mantenha seu histórico financeiro atualizado.</p>
+</header>
+
+<section class="panel form-panel">
+  <h2>Novo registro</h2>
+  <form (ngSubmit)="salvarRegistro()" #registroForm="ngForm">
+    <div class="field-grid">
+      <label>
+        Descrição
+        <input
+          name="descricao"
+          [(ngModel)]="novoRegistro.descricao"
+          required
+          placeholder="Ex.: Salário"
+        />
+      </label>
+      <label>
+        Tipo
+        <select name="tipo" [(ngModel)]="novoRegistro.tipo" required>
+          <option value="entrada">Entrada</option>
+          <option value="saida">Saída</option>
+          <option value="investimento">Investimento</option>
+        </select>
+      </label>
+      <label>
+        Categoria
+        <input
+          name="categoria"
+          [(ngModel)]="novoRegistro.categoria"
+          required
+          placeholder="Ex.: Moradia"
+        />
+      </label>
+      <label>
+        Data
+        <input
+          name="data"
+          type="date"
+          [(ngModel)]="novoRegistro.data"
+          [max]="maximoDataPermitida()"
+          required
+        />
+      </label>
+      <label>
+        Valor
+        <input
+          name="valor"
+          type="number"
+          min="0.01"
+          step="0.01"
+          [(ngModel)]="novoRegistro.valor"
+          required
+        />
+      </label>
+    </div>
+
+    @if (mensagemErro()) {
+      <p class="error-message">{{ mensagemErro() }}</p>
+    }
+
+    <div class="form-actions">
+      <button class="button-primary" type="submit" [disabled]="registroForm.invalid">
+        Adicionar registro
+      </button>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="toolbar">
+    <h2>Histórico de registros</h2>
+    <div class="filters">
+      <label>
+        Mês
+        <input type="month" [ngModel]="filtroMes()" (ngModelChange)="filtroMes.set($event)" />
+      </label>
+      <label>
+        Categoria
+        <select [ngModel]="filtroCategoria()" (ngModelChange)="filtroCategoria.set($event)">
+          <option value="">Todas</option>
+          @for (categoria of categorias(); track categoria) {
+            <option [value]="categoria">{{ categoria }}</option>
+          }
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <app-tabela-registros [registros]="registrosFiltrados()" (remover)="removerRegistro($event)" />
+</section>

@@ -1,0 +1,75 @@
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  min-width: 670px;
+  width: 100%;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.04rem;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+td,
+th {
+  border-bottom: 1px solid var(--border);
+  padding: 0.85rem 0.6rem;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.valor {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.acoes {
+  text-align: right;
+}
+
+.tipo {
+  background: #eef4f2;
+  border-radius: 20px;
+  color: var(--primary);
+  display: inline-block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.18rem 0.6rem;
+}
+
+.tipo.saida {
+  background: #fff0ef;
+  color: var(--danger);
+}
+
+.tipo.investimento {
+  background: #fff5e5;
+  color: var(--warning);
+}
+
+button {
+  background: transparent;
+  color: var(--danger);
+  font-size: 0.86rem;
+  min-height: unset;
+  padding: 0.35rem 0.55rem;
+}
+
+button:hover {
+  background: #fff0ef;
+}
+
+.empty {
+  color: var(--muted);
+  margin: 0;
+  padding: 2.2rem 0.5rem;
+  text-align: center;
+}

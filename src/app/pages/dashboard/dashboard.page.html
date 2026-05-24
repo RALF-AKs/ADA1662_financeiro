@@ -1,0 +1,33 @@
+<header class="page-heading">
+  <h1>Dashboard financeiro</h1>
+  <p>Acompanhe entradas, saídas e o saldo disponível no período.</p>
+</header>
+
+<app-resumo-cards
+  [totalEntradas]="resumo().totalEntradas"
+  [totalSaidas]="resumo().totalSaidas"
+  [saldoAtual]="resumo().saldoAtual"
+/>
+
+<section class="panel">
+  <div class="toolbar">
+    <h2>Registros do período</h2>
+    <div class="filters">
+      <label>
+        Mês
+        <input type="month" [ngModel]="filtroMes()" (ngModelChange)="filtroMes.set($event)" />
+      </label>
+      <label>
+        Categoria
+        <select [ngModel]="filtroCategoria()" (ngModelChange)="filtroCategoria.set($event)">
+          <option value="">Todas</option>
+          @for (categoria of categorias(); track categoria) {
+            <option [value]="categoria">{{ categoria }}</option>
+          }
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <app-tabela-registros [registros]="registrosFiltrados()" (remover)="removerRegistro($event)" />
+</section>

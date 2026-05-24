@@ -1,0 +1,14 @@
+<section class="cards" aria-label="Resumo financeiro">
+  <article class="card entrada">
+    <span>Total de entradas</span>
+    <strong>{{ totalEntradas | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</strong>
+  </article>
+  <article class="card saida">
+    <span>Total de saídas</span>
+    <strong>{{ totalSaidas | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</strong>
+  </article>
+  <article class="card saldo" [class.negativo]="saldoAtual < 0">
+    <span>Saldo atual</span>
+    <strong>{{ saldoAtual | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</strong>
+  </article>
+</section>

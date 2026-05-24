@@ -1,0 +1,143 @@
+:root {
+  --bg: #f3f6f5;
+  --surface: #ffffff;
+  --surface-muted: #f8faf9;
+  --primary: #126653;
+  --primary-dark: #0b4539;
+  --text: #172723;
+  --muted: #5d716d;
+  --border: #dae4e1;
+  --success: #12824c;
+  --danger: #c03d43;
+  --warning: #ae6c13;
+  --shadow: 0 10px 32px rgba(17, 38, 32, 0.06);
+  color: var(--text);
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--bg);
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  margin-bottom: 0.35rem;
+}
+
+h2 {
+  font-size: 1.12rem;
+}
+
+.page-heading {
+  margin-bottom: 1.75rem;
+}
+
+.page-heading p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.toolbar {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.field-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+label {
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  font-size: 0.88rem;
+  font-weight: 600;
+  gap: 0.35rem;
+}
+
+input,
+select {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+  min-height: 43px;
+  padding: 0.55rem 0.7rem;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--primary);
+  outline: 2px solid rgba(18, 102, 83, 0.13);
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  min-height: 43px;
+  padding: 0.6rem 1.15rem;
+}
+
+.button-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.button-primary:hover {
+  background: var(--primary-dark);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error-message {
+  background: #fff3f3;
+  border-radius: 8px;
+  color: var(--danger);
+  margin: 1rem 0 0;
+  padding: 0.65rem 0.8rem;
+}
+
+@media (max-width: 640px) {
+  .page-container {
+    padding-top: 1.25rem;
+  }
+}

@@ -1,0 +1,95 @@
+.configuracao {
+  margin-bottom: 1.5rem;
+}
+
+.configuracao .field-grid {
+  max-width: 490px;
+}
+
+.descricao {
+  color: var(--muted);
+  margin: 1rem 0 0;
+}
+
+.meta-layout {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1.05fr 1fr;
+}
+
+.destaque h2 {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: 1.35rem 0 0.4rem;
+}
+
+.destaque p {
+  color: var(--muted);
+  margin: 0.55rem 0 0;
+}
+
+.valor-principal {
+  color: var(--primary);
+  display: block;
+  font-size: clamp(1.7rem, 4vw, 2.25rem);
+}
+
+.status {
+  background: #e7f5ed;
+  border-radius: 20px;
+  color: var(--success);
+  display: inline-block;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.75rem;
+}
+
+.status.atencao {
+  background: #fff3df;
+  color: var(--warning);
+}
+
+.status.critico {
+  background: #fff0ef;
+  color: var(--danger);
+}
+
+.metricas {
+  display: grid;
+  gap: 1rem;
+}
+
+.metrica {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.metrica span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.metrica strong {
+  color: var(--primary);
+  font-size: 1.45rem;
+}
+
+.metrica.negativa strong {
+  color: var(--danger);
+}
+
+.aviso {
+  background: #fff7ea;
+  border: 1px solid #f0dbb3;
+  border-radius: 10px;
+  color: var(--warning);
+  margin: 1.5rem 0 0;
+  padding: 0.8rem 1rem;
+}
+
+@media (max-width: 760px) {
+  .meta-layout {
+    grid-template-columns: 1fr;
+  }
+}

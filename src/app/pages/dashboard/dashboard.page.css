@@ -1,0 +1,14 @@
+.toolbar h2 {
+  margin: 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.filters input,
+.filters select {
+  min-width: 155px;
+}

@@ -1,0 +1,67 @@
+<header class="page-heading">
+  <h1>Metas financeiras</h1>
+  <p>Escolha um perfil para transformar suas entradas mensais em um limite de gastos.</p>
+</header>
+
+<section class="panel configuracao">
+  <div class="field-grid">
+    <label>
+      Mês da análise
+      <input
+        type="month"
+        [ngModel]="mesSelecionado()"
+        (ngModelChange)="mesSelecionado.set($event)"
+      />
+    </label>
+    <label>
+      Perfil financeiro
+      <select [ngModel]="perfilSelecionado()" (ngModelChange)="perfilSelecionado.set($event)">
+        @for (opcao of perfis; track opcao.nome) {
+          <option [value]="opcao.nome">{{ opcao.nome }}</option>
+        }
+      </select>
+    </label>
+  </div>
+  <p class="descricao">{{ perfil().descricao }}</p>
+</section>
+
+<section class="meta-layout">
+  <article class="panel destaque">
+    <div
+      class="status"
+      [class.atencao]="meta().status === 'atencao'"
+      [class.critico]="meta().status === 'critico'"
+    >
+      Status financeiro: <strong>{{ statusTexto(meta().status) }}</strong>
+    </div>
+    <h2>Teto de gastos</h2>
+    <strong class="valor-principal">
+      {{ meta().tetoGastos | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+    </strong>
+    <p>
+      {{ perfil().percentualTetoGastos | percent }} das entradas de
+      {{ meta().entradas | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}.
+    </p>
+  </article>
+
+  <div class="metricas">
+    <article class="panel metrica">
+      <span>Gastos realizados</span>
+      <strong>{{ meta().gastos | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</strong>
+    </article>
+    <article class="panel metrica" [class.negativa]="meta().saldoRestante < 0">
+      <span>Saldo restante da meta</span>
+      <strong>{{ meta().saldoRestante | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</strong>
+    </article>
+    <article class="panel metrica" [class.negativa]="meta().margemDiaria < 0">
+      <span>Margem diária ({{ meta().diasRestantes }} dias)</span>
+      <strong>{{ meta().margemDiaria | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</strong>
+    </article>
+  </div>
+</section>
+
+@if (!meta().entradas) {
+  <p class="aviso">
+    Cadastre entradas em lançamentos para calcular uma meta positiva para este mês.
+  </p>
+}

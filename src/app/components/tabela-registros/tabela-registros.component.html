@@ -1,0 +1,52 @@
+<div class="table-wrapper">
+  @if (registros.length) {
+    <table>
+      <thead>
+        <tr>
+          <th>Descrição</th>
+          <th>Tipo</th>
+          <th>Categoria</th>
+          <th>Data</th>
+          <th class="valor">Valor</th>
+          @if (permitirRemocao) {
+            <th class="acoes">Ações</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (registro of registros; track registro.id) {
+          <tr>
+            <td>{{ registro.descricao }}</td>
+            <td>
+              <span
+                class="tipo"
+                [class.saida]="registro.tipo === 'saida'"
+                [class.investimento]="registro.tipo === 'investimento'"
+              >
+                {{ tipoLabel(registro.tipo) }}
+              </span>
+            </td>
+            <td>{{ registro.categoria }}</td>
+            <td>{{ registro.data | date: 'dd/MM/yyyy' : 'UTC' }}</td>
+            <td class="valor">
+              {{ registro.valor | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+            </td>
+            @if (permitirRemocao) {
+              <td class="acoes">
+                <button
+                  type="button"
+                  (click)="remover.emit(registro.id)"
+                  aria-label="Remover registro"
+                >
+                  Remover
+                </button>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p class="empty">Nenhum registro encontrado para os filtros selecionados.</p>
+  }
+</div>

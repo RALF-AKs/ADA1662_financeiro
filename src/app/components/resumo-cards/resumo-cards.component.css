@@ -1,0 +1,45 @@
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.2rem 1.3rem;
+}
+
+.card span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card strong {
+  font-size: clamp(1.32rem, 3vw, 1.7rem);
+}
+
+.entrada strong {
+  color: var(--success);
+}
+
+.saida strong,
+.negativo strong {
+  color: var(--danger);
+}
+
+.saldo:not(.negativo) strong {
+  color: var(--primary);
+}
+
+@media (max-width: 700px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
