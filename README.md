@@ -1,59 +1,91 @@
-# DashboardControleFinanceiro
+# ADA1662 Financeiro — Dashboard de Controle Financeiro
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+Aplicação web desenvolvida em Angular para controle financeiro pessoal. O sistema permite registrar receitas, despesas e investimentos, acompanhar o saldo mensal, filtrar lançamentos e calcular metas de gastos conforme o perfil financeiro escolhido.
 
-## Development server
+## Objetivo
 
-To start a local development server, run:
+O projeto foi desenvolvido como aplicação final de front-end com Angular, aplicando conceitos de componentização, rotas, comunicação entre componentes, persistência local, formulários, validações e regras de negócio.
 
-```bash
-ng serve
-```
+## Funcionalidades
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Dashboard com resumo financeiro do mês
+- Cards com total de entradas, saídas e saldo atual
+- Cadastro de lançamentos financeiros
+- Remoção de registros
+- Listagem em tabela
+- Filtros por mês e categoria
+- Cadastro de receitas, despesas e investimentos
+- Validação para impedir datas futuras em receitas e despesas
+- Permissão de datas futuras para planejamento de investimentos
+- Persistência de dados no `localStorage`
+- Tela de metas financeiras
+- Perfis de consumo: Conservador, Moderado e Arrojado
+- Cálculo de teto de gastos
+- Cálculo de saldo restante da meta
+- Cálculo de margem diária até o fim do mês
+- Exibição de status financeiro
+- Layout responsivo
 
-## Code scaffolding
+## Regras de negócio
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Cada lançamento financeiro possui:
 
-```bash
-ng generate component component-name
-```
+- ID gerado automaticamente
+- Descrição
+- Tipo: Entrada, Saída ou Investimento
+- Categoria
+- Data
+- Valor
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+As receitas e despesas não podem ser cadastradas com data futura. Investimentos podem ser lançados em datas futuras para permitir planejamento financeiro.
 
-```bash
-ng generate --help
-```
+Os perfis financeiros definem o percentual máximo de gastos em relação às entradas mensais:
 
-## Building
+| Perfil | Percentual máximo de gastos |
+|---|---:|
+| Conservador | 50% |
+| Moderado | 70% |
+| Arrojado | 80% |
 
-To build the project run:
+A partir desses dados, o sistema calcula o teto de gastos, os gastos já realizados, o saldo restante da meta e a margem diária disponível até o fim do mês.
 
-```bash
-ng build
-```
+## Arquitetura Angular
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+O projeto utiliza uma arquitetura baseada em componentes standalone do Angular.
 
-## Running unit tests
+Principais recursos aplicados:
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- Componentização
+- Rotas com Angular Router
+- Services com `@Injectable`
+- Injeção de dependência
+- Comunicação entre componentes com `@Input()` e `@Output()`
+- Persistência com `localStorage`
+- Manipulação de datas com recursos nativos do JavaScript
+- Formatação monetária em padrão brasileiro
+- Organização por páginas, componentes compartilhados, models e services
 
-```bash
-ng test
-```
+## Estrutura principal
 
-## Running end-to-end tests
+```text
+src/app/
+  core/
+    models/
+      perfil-financeiro.model.ts
+      registro-financeiro.model.ts
+    services/
+      financeiro.service.ts
 
-For end-to-end (e2e) testing, run:
+  pages/
+    dashboard/
+    lancamentos/
+    metas/
 
-```bash
-ng e2e
-```
+  shared/
+    components/
+      header/
+      resumo-cards/
+      tabela-registros/
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+  app.routes.ts
+  app.ts
